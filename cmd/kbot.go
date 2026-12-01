@@ -17,7 +17,7 @@ var kbotCmd = &cobra.Command{
 	Aliases: []string{"start"},
 	Short:   "Start Telegram bot",
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Printf("kbot %s started\n", appVersion)
+		fmt.Printf("kbot %s started (deployed by Flux)\n", appVersion)
 
 		kbot, err := telebot.NewBot(telebot.Settings{
 			Token:  TeleToken,
