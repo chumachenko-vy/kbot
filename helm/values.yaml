@@ -21,4 +21,10 @@ resources:
     cpu: 10m
     memory: 32Mi
   limits:
-    memory: 64Mi
+    memory: 128Mi   # OpenTelemetry SDK buffers spans/metrics in memory
+# OpenTelemetry export (OTLP/HTTP). Empty endpoint = telemetry export disabled,
+# the bot still writes JSON logs to stdout.
+otel:
+  endpoint: ""            # e.g. http://otel-collector.monitoring.svc:4318
+  serviceName: kbot       # service.name resource attribute
+  environment: ""         # deployment.environment.name resource attribute
