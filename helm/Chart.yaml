@@ -3,4 +3,4 @@ name: kbot
 description: Helm chart for kbot - simple Telegram bot
 type: application
 version: 1.0.0
-appVersion: "v1.0.0-5fdd51e"
+appVersion: "v1.0.0-b5953e8"
