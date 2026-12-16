@@ -24,6 +24,19 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.secret.name }}
                   key: {{ .Values.secret.key }}
+            {{- with .Values.otel.endpoint }}
+            # Pod IP lets the collector's k8sattributes processor match telemetry to this pod
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ . | quote }}
+            - name: OTEL_SERVICE_NAME
+              value: {{ $.Values.otel.serviceName | quote }}
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "k8s.pod.ip=$(POD_IP){{ with $.Values.otel.environment }},deployment.environment.name={{ . }}{{ end }}"
+            {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       nodeSelector:
